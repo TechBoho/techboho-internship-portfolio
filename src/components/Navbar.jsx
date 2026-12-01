@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom'
-import { Code2 } from 'lucide-react'
+import { Code2, LockKeyhole } from 'lucide-react'
 
 function Navbar() {
   const navLinks = [
@@ -33,6 +33,20 @@ function Navbar() {
               {link.name}
             </NavLink>
           ))}
+
+          <NavLink
+            to="/admin/login"
+            className={({ isActive }) =>
+              `flex items-center gap-2 rounded-lg px-4 py-2.5 font-medium text-white transition ${
+                isActive
+                  ? 'bg-blue-800'
+                  : 'bg-blue-600 hover:bg-blue-700'
+              }`
+            }
+          >
+            <LockKeyhole size={16} />
+            Admin Login
+          </NavLink>
         </div>
       </nav>
     </header>
